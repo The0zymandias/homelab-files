@@ -1,0 +1,13 @@
+[Unit]
+Description=The local MC server
+After=network.target,tailscaled.service,fail2ban.service,firewalld.service
+
+[Service]
+WorkingDirectory=/minecraft/server1
+ExecStart=/usr/bin/java -Xmx8G -jar /opt/minecraft/server1/fabric-server-mc.26.2-loader.0.19.5-launcher.1.1.2.jar -port 11783 --nogui --pidFile /opt/minecraft/server1/server-process.pid
+Type=exec
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=default.target

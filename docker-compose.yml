@@ -1,0 +1,37 @@
+services:
+  kavita:
+    image: lscr.io/linuxserver/kavita:latest
+    container_name: kavita
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=1
+    volumes:
+      - /opt/Kavita/config:/config
+      - /srv/kavita-books:/data
+    ports:
+      - 11782:5000
+    restart: unless-stopped
+    networks:
+      bridge_net:
+        ipv4_address: 10.5.0.69
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    env_file: "cloudflared.env"
+    command: tunnel run --token ${TUNNEL_TOKEN}
+    restart: unless-stopped
+
+    networks:
+      bridge_net:
+        ipv4_address: 10.5.0.67
+
+networks:
+  bridge_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
+          gateway: 10.5.0.1
