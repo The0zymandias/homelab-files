@@ -4,8 +4,8 @@ After=network.target,tailscaled.service,fail2ban.service,firewalld.service
 
 [Service]
 User=minecraft-server
-WorkingDirectory=/minecraft/server1
-ExecStart=/usr/bin/java -Xmx8G -jar /opt/MCServer/server1/fabric-server-mc.26.2-loader.0.19.5-launcher.1.1.2.jar -port 11783 --nogui --pidFile /minecraft/server1/server-process.pid
+WorkingDirectory=/opt/MCServer/server1
+ExecStart=/usr/bin/java -Xmx8G -jar /opt/MCServer/server1/fabric-server-mc.26.2-loader.0.19.5-launcher.1.1.2.jar -port 11783 --nogui --pidFile ./server-process.pid
 Type=exec
 StandardOutput=journal+console
 StandardError=journal+console
