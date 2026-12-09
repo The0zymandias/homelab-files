@@ -1,0 +1,10 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    pull_policy: 24hr
+    container_name: vaultwarden
+    volumes:
+      - ./vw-data/:/data/
+    ports:
+      - 11784:80
+    restart: unless-stopped
