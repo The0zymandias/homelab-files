@@ -5,11 +5,6 @@ USERNAME="brunce"
 USER_UID=42069
 USER_GID=42069
 
-if [ "$(id -u)" -ne 0 ]; then
-    echo "Error: This script must be run as root." >&2
-    exit 1
-fi
-
 printf 'Paste the SSH public key: '
 read -r PUBKEY
 
@@ -28,10 +23,10 @@ else
 fi
 
 # basic setup
-groupadd -g "$USER_GID" "$USERNAME"
-useradd -m -s /bin/bash -u "$USER_UID" -g "$USER_GID" "$USERNAME"
-usermod -aG "$ADMIN_GROUP" "$USERNAME"
-passwd "$USERNAME"
+sudo groupadd -g "$USER_GID" "$USERNAME"
+sudo useradd -m -s /bin/bash -u "$USER_UID" -g "$USER_GID" "$USERNAME"
+sudo usermod -aG "$ADMIN_GROUP" "$USERNAME"
+sudo passwd "$USERNAME"
 
 # ls aliases
 printf '%s\n' \
@@ -40,14 +35,14 @@ printf '%s\n' \
     'alias ll="ls -alF"' \
     'alias la="ls -A"' \
     'alias lla="ls -lA"' >> "$BASHRC"
-chown "$USER_UID:$USER_GID" "$BASHRC"
+sudo chown "$USER_UID:$USER_GID" "$BASHRC"
 
 # ssh pubkey setup
 SSH_DIR="/home/$USERNAME/.ssh"
-mkdir -p "$SSH_DIR"
-chmod 700 "$SSH_DIR"
+sudo mkdir -p "$SSH_DIR"
+sudo chmod 700 "$SSH_DIR"
 
 printf '%s\n' "$PUBKEY" >> "$SSH_DIR/authorized_keys"
-chmod 600 "$SSH_DIR/authorized_keys"
+sudo chmod 600 "$SSH_DIR/authorized_keys"
 
-chown -R "$USERNAME:$USERNAME" "$SSH_DIR"
+sudo chown -R "$USERNAME:$USERNAME" "$SSH_DIR"
