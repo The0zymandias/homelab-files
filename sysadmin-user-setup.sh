@@ -10,12 +10,13 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
-if [ $# -ne 1 ]; then
-    echo "Usage: $0 \"<ssh pubkey>\" (Quote the key since it contains spaces)" >&2
+printf 'Paste the SSH public key: '
+read -r PUBKEY
+
+if [ -z "$PUBKEY" ]; then
+    echo "Error: no key provided." >&2
     exit 1
 fi
-
-PUBKEY="$1"
 
 if getent group sudo >/dev/null; then
     ADMIN_GROUP="sudo"
