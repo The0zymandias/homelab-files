@@ -44,7 +44,7 @@ SSH_DIR="/home/$USERNAME/.ssh"
 sudo mkdir -p "$SSH_DIR"
 sudo chmod 700 "$SSH_DIR"
 
-printf '%s\n' "$PUBKEY" >> "$SSH_DIR/authorized_keys"
+sudo printf '%s\n' "$PUBKEY" | sudo tee -a "$SSH_DIR/authorized_keys" >/dev/null
 sudo chmod 600 "$SSH_DIR/authorized_keys"
 
 sudo chown -R "$USERNAME:$USERNAME" "$SSH_DIR"
