@@ -36,7 +36,7 @@ sudo printf '%s\n' \
     '# Custom aliases' \
     'alias ll="ls -alF"' \
     'alias la="ls -A"' \
-    'alias lla="ls -lA"' >> "$BASHRC"
+    'alias lla="ls -lA"' | sudo tee -a "$BASHRC" >/dev/null
 sudo chown "$USER_UID:$USER_GID" "$BASHRC"
 
 echo "Adding the provided pubkey to $USERNAME"
