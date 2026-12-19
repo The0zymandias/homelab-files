@@ -28,6 +28,8 @@ sudo useradd -m -s /bin/bash -u "$USER_UID" -g "$USER_GID" "$USERNAME"
 sudo usermod -aG "$ADMIN_GROUP" "$USERNAME"
 sudo passwd "$USERNAME"
 
+BASHRC = "/home/$USERNAME/.bashrc"
+
 # ls aliases
 printf '%s\n' \
     '' \
