@@ -22,16 +22,16 @@ else
     exit 1
 fi
 
-# basic setup
+echo "Adding user $USERNAME"
 sudo groupadd -g "$USER_GID" "$USERNAME"
 sudo useradd -m -s /bin/bash -u "$USER_UID" -g "$USER_GID" "$USERNAME"
 sudo usermod -aG "$ADMIN_GROUP" "$USERNAME"
 sudo passwd "$USERNAME"
 
-BASHRC = "/home/$USERNAME/.bashrc"
+echo "Adding ls aliases to $USERNAME"
+BASHRC="/home/$USERNAME/.bashrc"
 
-# ls aliases
-printf '%s\n' \
+sudo printf '%s\n' \
     '' \
     '# Custom aliases' \
     'alias ll="ls -alF"' \
@@ -39,7 +39,7 @@ printf '%s\n' \
     'alias lla="ls -lA"' >> "$BASHRC"
 sudo chown "$USER_UID:$USER_GID" "$BASHRC"
 
-# ssh pubkey setup
+echo "Adding the provided pubkey to $USERNAME"
 SSH_DIR="/home/$USERNAME/.ssh"
 sudo mkdir -p "$SSH_DIR"
 sudo chmod 700 "$SSH_DIR"
