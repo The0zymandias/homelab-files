@@ -1,0 +1,4 @@
+#!/bin/sh
+usage=$(df --output=pcent /dev/sda1 | tail -1 | tr -d ' ')
+printf 'sda1 usage: %s' "$usage"
+printf ' time:%s\n' "$(uptime)"
