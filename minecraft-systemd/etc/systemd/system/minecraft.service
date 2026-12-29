@@ -1,0 +1,32 @@
+[Unit]
+Description=The local Minecraft server
+After=network.target firewalld.service minecraft.socket
+Requires=minecraft.socket
+
+[Service]
+Type=exec
+User=minecraft
+WorkingDirectory=/var/opt/minecraft
+ExecStart=/usr/bin/java -Xmx10G -jar /opt/minecraft/fabric-server.jar --nogui
+Sockets=minecraft.socket
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+Restart=on-failure
+SuccessExitStatus=143
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/opt/minecraft
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

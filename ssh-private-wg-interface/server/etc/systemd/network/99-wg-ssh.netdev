@@ -1,0 +1,14 @@
+[NetDev]
+Name=wg-ssh
+Kind=wireguard
+Description=WireGuard ssh-only tunnel
+
+[WireGuard]
+ListenPort=51820
+PrivateKey=/etc/wg-ssh/server.key
+RouteTable=main
+
+[WireGuardPeer]
+PublicKeyFile=/etc/wg-ssh/client.pub
+PresharedKeyFile=/etc/wg-ssh/preshared.key
+AllowedIPs=10.11.21.2/32,fdc9:281f:04d7:9ee9::2/128

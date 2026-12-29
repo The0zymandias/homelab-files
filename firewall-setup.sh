@@ -1,3 +1,5 @@
+sudo apt install firewalld
+
 sudo firewall-cmd --permanent --zone=public --set-target=DROP
 
 # Allow our ssh port and block the default port 22 (remove if using the ssh wireguard configuration)

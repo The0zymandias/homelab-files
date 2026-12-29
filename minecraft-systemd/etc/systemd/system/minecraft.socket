@@ -1,0 +1,7 @@
+[Unit]
+Description=Minecraft console input
+
+[Socket]
+ListenFIFO=/run/minecraft.stdin
+SocketMode=0600
+RemoveOnStop=true

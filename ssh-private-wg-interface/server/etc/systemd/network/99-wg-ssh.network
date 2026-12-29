@@ -1,0 +1,6 @@
+[Match]
+Name=wg-ssh
+
+[Network]
+Address=10.11.21.1/24
+Address=fdc9:281f:04d7:9ee9::1/64
